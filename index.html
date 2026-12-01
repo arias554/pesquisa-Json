@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>JSON - Atividade Prática</title>
+<style>
+body{font-family: Arial; max-width: 800px; margin: 30px auto; padding: 20px; line-height: 1.6}
+h1{color: #2c3e50} h2{color: #2980b9}
+code{background: #eee; padding: 3px 6px; border-radius: 4px}
+pre{background: #222; color: #fff; padding: 15px; border-radius: 8px; overflow-x: auto}
+</style>
+</head>
+<body>
+<h1>JSON - JavaScript Object Notation</h1>
+<p>JSON é um formato leve para trocar dados entre sistemas. É fácil de ler para humanos e fácil de processar para máquinas.</p>
+
+<h2>1. JSON Syntax</h2>
+<p>São as regras de escrita do JSON:</p>
+<ul>
+<li>Os dados são em pares <code>chave : valor</code></li>
+<li>As chaves sempre entre aspas duplas</li>
+<li>Objetos ficam entre <code>{ }</code> e listas entre <code>[ ]</code></li>
+<li>Os itens são separados por vírgula, sem vírgula no último</li>
+</ul>
+<pre>{
+  "nome": "Maria",
+  "idade": 20,
+  "aluna": true
+}</pre>
+
+<h2>2. JSON Values</h2>
+<p>São os tipos de valores que o JSON aceita:</p>
+<ul>
+<li><b>String:</b> "texto"</li>
+<li><b>Number:</b> 20, 9.5</li>
+<li><b>Boolean:</b> true ou false</li>
+<li><b>Null:</b> null</li>
+<li><b>Object:</b> { "cidade": "São Paulo" }</li>
+<li><b>Array:</b> ["português", "matemática"]</li>
+</ul>
+<pre>{
+  "nome": "Maria",
+  "notas": [8, 9, 10],
+  "endereco": { "cidade": "São Paulo" },
+  "bolsista": true,
+  "apelido": null
+}</pre>
+
+<h2>3. JSON Parse</h2>
+<p>Transforma um <b>texto em formato JSON</b> em um <b>objeto JavaScript</b>, para poder usar no código.</p>
+<pre>const texto = '{"nome":"Maria","idade":20}';
+const objeto = JSON.parse(texto);
+console.log(objeto.nome); // Maria</pre>
+<p>Se o texto estiver com a sintaxe errada, o parse dá erro.</p>
+
+<h2>4. JSON Stringify</h2>
+<p>Faz o contrário: transforma um <b>objeto JavaScript</b> em um <b>texto JSON</b>, para enviar para uma API ou salvar.</p>
+<pre>const objeto = { nome: "Maria", idade: 20 };
+const texto = JSON.stringify(objeto);
+console.log(texto); // '{"nome":"Maria","idade":20}'</pre>
+
+<h2>Resumo</h2>
+<p><b>Syntax</b> = regras | <b>Values</b> = tipos de dados | <b>Parse</b> = texto vira objeto | <b>Stringify</b> = objeto vira texto</p>
+
+<h2>Fontes pesquisadas</h2>
+<ul>
+<li>https://www.w3schools.com/js/js_json_syntax.asp</li>
+<li>https://www.w3schools.com/js/js_json_parse.asp</li>
+<li>https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON</li>
+<li>https://www.json.org/json-pt.html</li>
+</ul>
+</body>
+</html>
